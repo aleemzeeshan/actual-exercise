@@ -96,6 +96,7 @@ import { PostsOfflineNotification } from './schedules/PostsOfflineNotification';
 import { ScheduleEditModal } from './schedules/ScheduleEditModal';
 import { ScheduleLink } from './schedules/ScheduleLink';
 import { UpcomingLength } from './schedules/UpcomingLength';
+import { ReviewUncategorizedModal } from './welcome-back/ReviewUncategorizedModal';
 
 export function Modals() {
   const location = useLocation();
@@ -258,6 +259,9 @@ export function Modals() {
 
         case 'payee-category-learning':
           return <CategoryLearning key={key} />;
+
+        case 'review-uncategorized':
+          return <ReviewUncategorizedModal key={key} {...modal.options} />;
 
         case 'new-category':
           return <NewCategoryModal key={key} {...modal.options} />;

@@ -397,7 +397,11 @@ class AccountInternal extends PureComponent<
       undo.setUndoState('undoEvent', null);
     };
 
-    const unlistens = [listen('undo-event', onUndo)];
+    const unlistens = [
+      listen('undo-event', onUndo),
+      // Changed elsewhere in this tab, such as by the Welcome back panel
+      listen('transactions-changed', () => this.refetchTransactions()),
+    ];
 
     this.unlisten = () => {
       unlistens.forEach(unlisten => unlisten());

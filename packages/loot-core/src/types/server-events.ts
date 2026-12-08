@@ -113,6 +113,9 @@ type ServerErrorEvent = undefined;
 type ShowBudgetsEvent = undefined;
 type StartImportEvent = { budgetName: string };
 type StartLoadEvent = undefined;
+// Transactions changed outside the account page, which ignores this tab's
+// own changes, so open account pages refetch
+type TransactionsChangedEvent = undefined;
 type ApiFetchRedirectedEvent = undefined;
 
 export type ServerEvents = {
@@ -134,6 +137,7 @@ export type ServerEvents = {
   'start-load': StartLoadEvent;
   'storage-migration': StorageMigrationEvent;
   'sync-event': SyncEvent;
+  'transactions-changed': TransactionsChangedEvent;
   'undo-event': UndoState;
   'api-fetch-redirected': ApiFetchRedirectedEvent;
 };

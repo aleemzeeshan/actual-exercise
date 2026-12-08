@@ -27,6 +27,7 @@ import { accountQueries } from '#accounts';
 import { resetApp, setAppState } from '#app/appSlice';
 import type { SelectLinkedAccountsModalProps } from '#components/modals/SelectLinkedAccountsModal';
 import type { TransactionTableColumn } from '#components/transactions/table/columns';
+import type { AppliedCategorization } from '#components/welcome-back/acceptAll';
 import { createAppAsyncThunk } from '#redux';
 import { signOut } from '#users/usersSlice';
 
@@ -728,6 +729,12 @@ export type Modal =
       options: {
         categoryId: CategoryEntity['id'];
         month?: string;
+      };
+    }
+  | {
+      name: 'review-uncategorized';
+      options: {
+        onAccepted: (batch: readonly AppliedCategorization[]) => void;
       };
     }
   | {

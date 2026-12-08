@@ -264,6 +264,10 @@ function BudgetTitlebar() {
   );
 }
 
+// The desktop titlebar floats over the top of the page, so content rendered
+// above the pages has to start below it.
+export const TITLEBAR_HEIGHT = 36;
+
 type TitlebarProps = {
   style?: CSSProperties;
 };
@@ -284,7 +288,7 @@ export function Titlebar({ style }: TitlebarProps) {
         flexDirection: 'row',
         alignItems: 'center',
         padding: '0 10px 0 15px',
-        height: 36,
+        height: TITLEBAR_HEIGHT,
         pointerEvents: 'none',
         '& *': {
           pointerEvents: 'auto',

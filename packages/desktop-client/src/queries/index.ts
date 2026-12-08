@@ -140,8 +140,5 @@ export function transactionsSearch(
 }
 
 export function uncategorizedTransactions() {
-  return q('transactions').filter({
-    'account.offbudget': false,
-    category: null,
-  });
+  return q('transactions').filter(accountFilter('uncategorized'));
 }
