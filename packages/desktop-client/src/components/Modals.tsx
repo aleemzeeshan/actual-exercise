@@ -96,6 +96,7 @@ import { PostsOfflineNotification } from './schedules/PostsOfflineNotification';
 import { ScheduleEditModal } from './schedules/ScheduleEditModal';
 import { ScheduleLink } from './schedules/ScheduleLink';
 import { UpcomingLength } from './schedules/UpcomingLength';
+import { WelcomeBackReviewModal } from './welcome-back/WelcomeBackReviewModal';
 
 export function Modals() {
   const location = useLocation();
@@ -199,6 +200,9 @@ export function Modals() {
 
         case 'merge-unused-payees':
           return <MergeUnusedPayeesModal key={key} {...modal.options} />;
+
+        case 'welcome-back-review':
+          return <WelcomeBackReviewModal key={key} />;
 
         case 'gocardless-init':
           return <GoCardlessInitialiseModal key={key} {...modal.options} />;

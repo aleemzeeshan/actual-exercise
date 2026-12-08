@@ -19,6 +19,8 @@ type UseOverspentCategoriesResult = {
   categories: CategoryEntity[];
   amountsByCategory: Map<CategoryEntity['id'], IntegerAmount>;
   totalAmount: IntegerAmount;
+  /** True until every category's balance and rollover flag has loaded. */
+  isLoading: boolean;
 };
 
 export function useOverspentCategories({
@@ -32,7 +34,10 @@ export function useOverspentCategories({
       list: [],
       grouped: [],
     },
+    isSuccess,
+    isPlaceholderData,
   } = useCategories();
+  const hasLoadedCategories = isSuccess && !isPlaceholderData;
   const categoryGroupsById = useMemo(
     () => groupById(categoryGroups),
     [categoryGroups],
@@ -66,10 +71,18 @@ export function useOverspentCategories({
   const [carryoverFlagByCategory, setCarryoverFlagByCategory] = useState<
     Record<string, boolean>
   >({});
+  const [loadedBalanceIds, setLoadedBalanceIds] = useState<ReadonlySet<string>>(
+    new Set(),
+  );
+  const [loadedCarryoverIds, setLoadedCarryoverIds] = useState<
+    ReadonlySet<string>
+  >(new Set());
 
   useEffect(() => {
     setOverspendingByCategory({});
     setCarryoverFlagByCategory({});
+    setLoadedBalanceIds(new Set());
+    setLoadedCarryoverIds(new Set());
   }, [month]);
 
   const sheetName = monthUtils.sheetForMonth(month);
@@ -79,6 +92,7 @@ export function useOverspentCategories({
     for (const [categoryId, carryoverBinding] of categoryCarryoverBindings) {
       const unbind = spreadsheet.bind(sheetName, carryoverBinding, result => {
         const isRolloverEnabled = Boolean(result.value);
+        setLoadedCarryoverIds(prev => withId(prev, categoryId));
         if (isRolloverEnabled) {
           setCarryoverFlagByCategory(prev => ({
             ...prev,
@@ -105,6 +119,7 @@ export function useOverspentCategories({
     for (const [categoryId, balanceBinding] of categoryBalanceBindings) {
       const unbind = spreadsheet.bind(sheetName, balanceBinding, result => {
         const balance = result.value as number;
+        setLoadedBalanceIds(prev => withId(prev, categoryId));
         if (balance < 0) {
           setOverspendingByCategory(prev => ({
             ...prev,
@@ -155,16 +170,32 @@ export function useOverspentCategories({
       0,
     );
 
+    const isLoading =
+      !hasLoadedCategories ||
+      categories.some(
+        category =>
+          !loadedBalanceIds.has(category.id) ||
+          !loadedCarryoverIds.has(category.id),
+      );
+
     return {
       categories: categoriesToReturn,
       amountsByCategory,
       totalAmount,
+      isLoading,
     };
   }, [
     budgetType,
     carryoverFlagByCategory,
     categories,
     categoryGroupsById,
+    hasLoadedCategories,
+    loadedBalanceIds,
+    loadedCarryoverIds,
     overspendingByCategory,
   ]);
+}
+
+function withId(ids: ReadonlySet<string>, id: string): ReadonlySet<string> {
+  return ids.has(id) ? ids : new Set(ids).add(id);
 }

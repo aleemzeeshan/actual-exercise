@@ -718,6 +718,9 @@ export type Modal =
       name: 'goal-templates';
     }
   | {
+      name: 'welcome-back-review';
+    }
+  | {
       name: 'schedules-upcoming-length';
     }
   | {

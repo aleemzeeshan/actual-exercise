@@ -118,6 +118,12 @@ export type LocalPrefs = Partial<{
    * back-to-back sync attempts.
    */
   'bankSync.lastAutomaticRun': number;
+  /**
+   * Day (`YYYY-MM-DD`) this device last opened the budget, used to decide
+   * whether to show the "Welcome back" panel. The name and format are fixed:
+   * QA tooling sets it to simulate time away.
+   */
+  'welcomeBack.lastSeen': string;
 }>;
 
 export type Theme = 'light' | 'dark' | 'auto' | 'midnight' | string;
