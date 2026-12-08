@@ -45,6 +45,7 @@ import { app as toolsApp } from './tools/app';
 import { app as transactionsApp } from './transactions/app';
 import * as rules from './transactions/transaction-rules';
 import { redo, undo } from './undo';
+import { app as welcomeBackApp } from './welcome-back/app';
 
 // handlers
 
@@ -155,6 +156,7 @@ app.combine(
   encryptionApp,
   tagsApp,
   storageApp,
+  welcomeBackApp,
 );
 
 export function getDefaultDocumentDir() {

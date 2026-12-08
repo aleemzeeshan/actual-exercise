@@ -1,11 +1,10 @@
 import { q } from '@actual-app/core/shared/query';
+import { uncategorizedTransactions } from '@actual-app/core/shared/uncategorized';
 import type {
   AccountEntity,
   AccountGroupEntity,
   CategoryEntity,
 } from '@actual-app/core/types/models';
-
-import { uncategorizedTransactions } from '#queries';
 
 import { parametrizedField } from '.';
 import type { Binding, SheetFields, SheetNames } from '.';

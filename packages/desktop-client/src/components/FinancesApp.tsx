@@ -54,6 +54,7 @@ import { Titlebar } from './Titlebar';
 import { Tour } from './tour/Tour';
 import { TourAutoOffer } from './tour/TourAutoOffer';
 import { TourProvider } from './tour/TourProvider';
+import { WelcomeBack } from './welcome-back/WelcomeBack';
 
 function NarrowNotSupported({
   redirectTo = '/budget',
@@ -273,6 +274,7 @@ export function FinancesApp() {
                   <Notifications />
                   <BankSyncStatus />
                   {isNarrowWidth && <MobilePageHeaderSlot />}
+                  <WelcomeBack />
 
                   <Routes>
                     <Route path="/" element={<StartPageRedirect />} />

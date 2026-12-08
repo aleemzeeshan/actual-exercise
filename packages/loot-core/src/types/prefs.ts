@@ -105,6 +105,12 @@ export type LocalPrefs = Partial<{
   'budget.startMonth': string;
   'flags.updateNotificationShownForVersion': string;
   'tour.introSeen': boolean;
+  /**
+   * Day (`yyyy-MM-dd`) this budget was last opened on this device. Decides
+   * whether to show the "Welcome back" panel. QA tooling sets it to simulate
+   * time away, so keep the name and format.
+   */
+  'welcomeBack.lastSeen': string;
   'schedules.showCompleted': boolean;
   reportsViewLegend: boolean;
   reportsViewSummary: boolean;

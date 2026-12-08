@@ -21,6 +21,7 @@ import type { SyncHandlers } from '#server/sync/app';
 import type { TagsHandlers } from '#server/tags/app';
 import type { ToolsHandlers } from '#server/tools/app';
 import type { TransactionHandlers } from '#server/transactions/app';
+import type { WelcomeBackHandlers } from '#server/welcome-back/app';
 
 import type { ApiHandlers } from './api-handlers';
 import type { ServerHandlers } from './server-handlers';
@@ -49,6 +50,7 @@ export type Handlers = {} & ServerHandlers &
   EncryptionHandlers &
   TagsHandlers &
   StorageHandlers &
+  WelcomeBackHandlers &
   AuthHandlers;
 
 export type HandlerFunctions = Handlers[keyof Handlers];
