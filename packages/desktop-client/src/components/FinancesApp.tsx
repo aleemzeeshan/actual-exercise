@@ -15,6 +15,7 @@ import { Permissions } from '#auth/types';
 import { useAutomaticBankSync } from '#hooks/useAutomaticBankSync';
 import { useGlobalPref } from '#hooks/useGlobalPref';
 import { useLocalPref } from '#hooks/useLocalPref';
+import { useMetadataPref } from '#hooks/useMetadataPref';
 import { useMetaThemeColor } from '#hooks/useMetaThemeColor';
 import { useNavigate } from '#hooks/useNavigate';
 import { useNewsNotification } from '#hooks/useNewsNotification';
@@ -54,6 +55,7 @@ import { Titlebar } from './Titlebar';
 import { Tour } from './tour/Tour';
 import { TourAutoOffer } from './tour/TourAutoOffer';
 import { TourProvider } from './tour/TourProvider';
+import { WelcomeBack } from './welcome-back/WelcomeBack';
 
 function NarrowNotSupported({
   redirectTo = '/budget',
@@ -117,6 +119,7 @@ export function FinancesApp() {
   );
 
   const multiuserEnabled = useMultiuserEnabled();
+  const [budgetId] = useMetadataPref('id');
 
   useAutomaticBankSync();
   useNewsNotification();
@@ -272,6 +275,7 @@ export function FinancesApp() {
                   />
                   <Notifications />
                   <BankSyncStatus />
+                  <WelcomeBack key={budgetId} />
                   {isNarrowWidth && <MobilePageHeaderSlot />}
 
                   <Routes>

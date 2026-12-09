@@ -659,6 +659,19 @@ export type Modal =
       };
     }
   | {
+      name: 'review-uncategorized';
+      options: {
+        /**
+         * Called after Accept all with how many transactions were
+         * categorized and the id of the undo step that reverts them.
+         */
+        onCategorized: (batch: {
+          categorized: number;
+          undoId: number | null;
+        }) => void;
+      };
+    }
+  | {
       name: 'confirm-delete';
       options: {
         message: string;

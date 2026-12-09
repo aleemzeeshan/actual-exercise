@@ -44,7 +44,7 @@ import { app as tagsApp } from './tags/app';
 import { app as toolsApp } from './tools/app';
 import { app as transactionsApp } from './transactions/app';
 import * as rules from './transactions/transaction-rules';
-import { redo, undo } from './undo';
+import { getLatestUndoId, redo, undo } from './undo';
 
 // handlers
 
@@ -59,6 +59,10 @@ handlers['undo'] = mutator(async function () {
 handlers['redo'] = mutator(function () {
   return redo();
 });
+
+handlers['undo-latest-id'] = async function () {
+  return getLatestUndoId();
+};
 
 handlers['make-filters-from-conditions'] = async function ({
   conditions,

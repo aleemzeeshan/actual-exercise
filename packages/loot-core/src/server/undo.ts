@@ -9,8 +9,10 @@ import { getMutatorContext, withMutatorContext } from './mutators';
 import { sendMessages } from './sync';
 import type { Message } from './sync';
 
-// A marker always sits as the first entry to simplify logic
-type MarkerMessage = { type: 'marker'; meta?: unknown };
+// A marker always sits as the first entry to simplify logic. Each marker
+// starts one undo step and has a unique id, so callers can tell whether a
+// change they made is still the one undo would revert next.
+type MarkerMessage = { type: 'marker'; id: number; meta?: unknown };
 type MessagesMessage = {
   type: 'messages';
   messages: Message[];
@@ -18,8 +20,9 @@ type MessagesMessage = {
   oldData;
   undoTag;
 };
+let nextMarkerId = 1;
 let MESSAGE_HISTORY: Array<MarkerMessage | MessagesMessage> = [
-  { type: 'marker' },
+  { type: 'marker', id: 0 },
 ];
 let CURSOR = 0;
 const HISTORY_SIZE = 20;
@@ -62,8 +65,26 @@ export function appendMessages(messages, oldData) {
 }
 
 export function clearUndo() {
-  MESSAGE_HISTORY = [{ type: 'marker' }];
+  MESSAGE_HISTORY = [{ type: 'marker', id: nextMarkerId++ }];
   CURSOR = 0;
+}
+
+/**
+ * The id of the undo step that `undo()` would revert next, or null when
+ * there is nothing to undo. Read it right after an undoable change to get
+ * that change's id; if it differs later, something else has happened since.
+ */
+export function getLatestUndoId(): number | null {
+  if (CURSOR === 0) {
+    return null;
+  }
+  // Same walk as undo(): back to the nearest marker before the cursor
+  let index = CURSOR - 1;
+  while (index > 0 && MESSAGE_HISTORY[index].type !== 'marker') {
+    index--;
+  }
+  const marker = MESSAGE_HISTORY[index];
+  return marker.type === 'marker' ? marker.id : null;
 }
 
 export function withUndo<T>(
@@ -77,7 +98,7 @@ export function withUndo<T>(
 
   MESSAGE_HISTORY = MESSAGE_HISTORY.slice(0, CURSOR + 1);
 
-  const marker: MarkerMessage = { type: 'marker', meta };
+  const marker: MarkerMessage = { type: 'marker', id: nextMarkerId++, meta };
 
   if (MESSAGE_HISTORY[MESSAGE_HISTORY.length - 1].type === 'marker') {
     MESSAGE_HISTORY[MESSAGE_HISTORY.length - 1] = marker;
